@@ -1,0 +1,652 @@
+{
+  "courses": [
+    {
+      "code": "MBA-501",
+      "title": "Financial Accounting",
+      "track": "CORE",
+      "credits": 3,
+      "description": "Master the language of business: double-entry bookkeeping, accrual accounting, financial statement preparation, revenue recognition, inventory valuation, and ratio analysis.",
+      "oer_source_title": "OpenStax Principles of Accounting, Vol. 1: Financial Accounting",
+      "oer_url": "https://openstax.org/details/books/principles-financial-accounting",
+      "prerequisites": [],
+      "units": [
+        {
+          "unit_number": 1,
+          "title": "Role of Accounting & Financial Statements",
+          "reading_assignment": "OpenStax Financial Accounting, Ch. 1–2 (Role of Accounting in Society; Introduction to Financial Statements)",
+          "pdf_filename": "openstax_financial_accounting_vol1.pdf",
+          "key_concepts": "GAAP, Accounting Equation (Assets = Liabilities + Equity), Income Statement, Balance Sheet, Statement of Cash Flows"
+        },
+        {
+          "unit_number": 2,
+          "title": "The Accounting Cycle & Accrual Adjustments",
+          "reading_assignment": "OpenStax Financial Accounting, Ch. 3–4 (Analyzing and Recording Transactions; The Adjustment Process)",
+          "pdf_filename": "openstax_financial_accounting_vol1.pdf",
+          "key_concepts": "Debits and Credits, General Ledger, Trial Balance, Accruals vs. Deferrals, Adjusting Entries, Closing Process"
+        },
+        {
+          "unit_number": 3,
+          "title": "Merchandising Operations & Internal Controls",
+          "reading_assignment": "OpenStax Financial Accounting, Ch. 6 & Ch. 8 (Merchandising Transactions; Fraud, Internal Controls, and Cash)",
+          "pdf_filename": "openstax_financial_accounting_vol1.pdf",
+          "key_concepts": "Perpetual vs. Periodic Inventory, Gross Margin, FOB Shipping/Destination, COSO Framework, Bank Reconciliations"
+        },
+        {
+          "unit_number": 4,
+          "title": "Receivables & Inventory Valuation Methods",
+          "reading_assignment": "OpenStax Financial Accounting, Ch. 9–10 (Accounting for Receivables; Inventory)",
+          "pdf_filename": "openstax_financial_accounting_vol1.pdf",
+          "key_concepts": "Allowance for Doubtful Accounts, Bad Debt Expense, FIFO, LIFO, Weighted-Average Cost, Lower of Cost or Net Realizable Value"
+        },
+        {
+          "unit_number": 5,
+          "title": "Long-Term Assets, Liabilities & Equity",
+          "reading_assignment": "OpenStax Financial Accounting, Ch. 11–14 (Long-Term Assets; Current & Long-Term Liabilities; Corporation Accounting)",
+          "pdf_filename": "openstax_financial_accounting_vol1.pdf",
+          "key_concepts": "Straight-Line & Double-Declining Depreciation, Goodwill & Intangibles, Bonds Payable, Common vs. Preferred Stock, Retained Earnings"
+        },
+        {
+          "unit_number": 6,
+          "title": "Statement of Cash Flows & Financial Statement Analysis",
+          "reading_assignment": "OpenStax Financial Accounting, Ch. 16 & Appendix A (Statement of Cash Flows; Financial Statement Analysis)",
+          "pdf_filename": "openstax_financial_accounting_vol1.pdf",
+          "key_concepts": "Operating/Investing/Financing Cash Flows, Indirect Method, Liquidity Ratios, Solvency Ratios, ROE & DuPont Analysis"
+        }
+      ]
+    },
+    {
+      "code": "MBA-502",
+      "title": "Managerial Economics",
+      "track": "CORE",
+      "credits": 3,
+      "description": "Apply microeconomic and macroeconomic frameworks to managerial decision-making, pricing power, market structure, elasticity, and business cycle strategy.",
+      "oer_source_title": "OpenStax Principles of Microeconomics 3e & Macroeconomics 3e",
+      "oer_url": "https://openstax.org/details/books/principles-microeconomics-3e",
+      "prerequisites": [],
+      "units": [
+        {
+          "unit_number": 1,
+          "title": "Scarcity, Opportunity Cost & Supply-Demand Equilibrium",
+          "reading_assignment": "OpenStax Microeconomics 3e, Ch. 1–3 (Welcome to Economics; Choice in a World of Scarcity; Demand and Supply)",
+          "pdf_filename": "openstax_microeconomics_3e.pdf",
+          "key_concepts": "Opportunity Cost, Marginal Analysis, Production Possibilities Frontier, Market Equilibrium, Price Ceilings & Floors"
+        },
+        {
+          "unit_number": 2,
+          "title": "Elasticity & Consumer Choice Theory",
+          "reading_assignment": "OpenStax Microeconomics 3e, Ch. 5–6 (Elasticity; Consumer Choices)",
+          "pdf_filename": "openstax_microeconomics_3e.pdf",
+          "key_concepts": "Price Elasticity of Demand, Cross-Price & Income Elasticity, Total Revenue Test, Marginal Utility, Indifference & Budget Constraints"
+        },
+        {
+          "unit_number": 3,
+          "title": "Production, Cost Curves & Perfect Competition",
+          "reading_assignment": "OpenStax Microeconomics 3e, Ch. 7–8 (Production, Costs, and Industry Structure; Perfect Competition)",
+          "pdf_filename": "openstax_microeconomics_3e.pdf",
+          "key_concepts": "Fixed vs. Variable Costs, Diminishing Marginal Returns, Economies of Scale, MR = MC Rule, Shutdown Point"
+        },
+        {
+          "unit_number": 4,
+          "title": "Monopoly, Oligopoly & Game Theory",
+          "reading_assignment": "OpenStax Microeconomics 3e, Ch. 9–10 (Monopoly; Monopolistic Competition and Oligopoly)",
+          "pdf_filename": "openstax_microeconomics_3e.pdf",
+          "key_concepts": "Deadweight Loss, Price Discrimination, Herfindahl-Hirschman Index, Nash Equilibrium, Prisoner's Dilemma, Cartels"
+        },
+        {
+          "unit_number": 5,
+          "title": "Macroeconomic Indicators, GDP & Inflation",
+          "reading_assignment": "OpenStax Macroeconomics 3e, Ch. 6–9 (The Macroeconomic Perspective; Economic Growth; Unemployment; Inflation)",
+          "pdf_filename": "openstax_macroeconomics_3e.pdf",
+          "key_concepts": "Nominal vs. Real GDP, CPI & Core Inflation, Frictional/Structural/Cyclical Unemployment, Natural Rate of Unemployment"
+        },
+        {
+          "unit_number": 6,
+          "title": "Monetary Policy, Fiscal Policy & Open-Economy Trade",
+          "reading_assignment": "OpenStax Macroeconomics 3e, Ch. 14–17 (Money and Banking; Monetary Policy; Government Budgets and Fiscal Policy)",
+          "pdf_filename": "openstax_macroeconomics_3e.pdf",
+          "key_concepts": "Federal Reserve Tools, Open Market Operations, Aggregate Demand/Supply, Crowding Out, Exchange Rates & Balance of Payments"
+        }
+      ]
+    },
+    {
+      "code": "MBA-503",
+      "title": "Quantitative Methods & Business Statistics",
+      "track": "CORE",
+      "credits": 3,
+      "description": "Develop rigorous quantitative decision-making skills using probability distributions, sampling theory, confidence intervals, hypothesis testing, and regression modeling.",
+      "oer_source_title": "OpenStax Introductory Business Statistics 2e",
+      "oer_url": "https://openstax.org/details/books/introductory-business-statistics-2e",
+      "prerequisites": [],
+      "units": [
+        {
+          "unit_number": 1,
+          "title": "Descriptive Statistics & Data Visualization",
+          "reading_assignment": "OpenStax Introductory Business Statistics 2e, Ch. 1–2 (Sampling and Data; Descriptive Statistics)",
+          "pdf_filename": "openstax_business_statistics_2e.pdf",
+          "key_concepts": "Mean, Median, Mode, Variance, Standard Deviation, Interquartile Range, Skewness, Stratified vs. Cluster Sampling"
+        },
+        {
+          "unit_number": 2,
+          "title": "Probability Rules & Discrete Distributions",
+          "reading_assignment": "OpenStax Introductory Business Statistics 2e, Ch. 3–4 (Probability Topics; Discrete Random Variables)",
+          "pdf_filename": "openstax_business_statistics_2e.pdf",
+          "key_concepts": "Conditional Probability, Bayes' Theorem, Expected Value, Binomial Distribution, Poisson Distribution"
+        },
+        {
+          "unit_number": 3,
+          "title": "Continuous Distributions & Central Limit Theorem",
+          "reading_assignment": "OpenStax Introductory Business Statistics 2e, Ch. 6–7 (The Normal Distribution; The Central Limit Theorem)",
+          "pdf_filename": "openstax_business_statistics_2e.pdf",
+          "key_concepts": "Normal Distribution, Z-Scores, Standard Normal Table, Sampling Distribution of the Mean, Central Limit Theorem"
+        },
+        {
+          "unit_number": 4,
+          "title": "Confidence Intervals & Estimation",
+          "reading_assignment": "OpenStax Introductory Business Statistics 2e, Ch. 8 (Confidence Intervals)",
+          "pdf_filename": "openstax_business_statistics_2e.pdf",
+          "key_concepts": "Point Estimates, Margin of Error, Z-Interval vs. Student's t-Interval, Sample Size Determination, Confidence Level Interpretation"
+        },
+        {
+          "unit_number": 5,
+          "title": "Hypothesis Testing & A/B Experimentation",
+          "reading_assignment": "OpenStax Introductory Business Statistics 2e, Ch. 9–10 (Hypothesis Testing with One & Two Samples)",
+          "pdf_filename": "openstax_business_statistics_2e.pdf",
+          "key_concepts": "Null vs. Alternative Hypothesis, Type I & Type II Errors, P-Value, Statistical Power, Two-Sample t-Test, Paired Tests"
+        },
+        {
+          "unit_number": 6,
+          "title": "ANOVA & Linear Regression Modeling",
+          "reading_assignment": "OpenStax Introductory Business Statistics 2e, Ch. 12–13 (F Distribution and One-Way ANOVA; Linear Regression and Correlation)",
+          "pdf_filename": "openstax_business_statistics_2e.pdf",
+          "key_concepts": "F-Statistic, Ordinary Least Squares, Correlation Coefficient (r), R-Squared, Residual Analysis, Multiple Regression"
+        }
+      ]
+    },
+    {
+      "code": "MBA-504",
+      "title": "Managerial Accounting & Cost Control",
+      "track": "CORE",
+      "credits": 3,
+      "description": "Use internal cost data for pricing, budgeting, variance analysis, responsibility accounting, and capital allocation decisions.",
+      "oer_source_title": "OpenStax Principles of Accounting, Vol. 2: Managerial Accounting",
+      "oer_url": "https://openstax.org/details/books/principles-managerial-accounting",
+      "prerequisites": ["MBA-501"],
+      "units": [
+        {
+          "unit_number": 1,
+          "title": "Cost Behavior & Cost-Volume-Profit (CVP) Analysis",
+          "reading_assignment": "OpenStax Managerial Accounting, Ch. 1–3 (Building Blocks; Cost-Volume-Profit Analysis)",
+          "pdf_filename": "openstax_managerial_accounting_vol2.pdf",
+          "key_concepts": "Product vs. Period Costs, Contribution Margin, Break-Even Point, Margin of Safety, Operating Leverage"
+        },
+        {
+          "unit_number": 2,
+          "title": "Job-Order & Process Costing Systems",
+          "reading_assignment": "OpenStax Managerial Accounting, Ch. 4–5 (Job Order Costing; Process Costing)",
+          "pdf_filename": "openstax_managerial_accounting_vol2.pdf",
+          "key_concepts": "Predetermined Overhead Rate, Work-in-Process, Equivalent Units of Production, Weighted-Average vs. FIFO Process Costing"
+        },
+        {
+          "unit_number": 3,
+          "title": "Activity-Based Costing (ABC) & Variable Costing",
+          "reading_assignment": "OpenStax Managerial Accounting, Ch. 6 (Activity-Based, Variable, and Absorption Costing)",
+          "pdf_filename": "openstax_managerial_accounting_vol2.pdf",
+          "key_concepts": "Cost Drivers, Activity Cost Pools, Absorption vs. Variable Costing Income Reconciliation, Overhead Distortion"
+        },
+        {
+          "unit_number": 4,
+          "title": "Master Budgeting & Flexible Budgets",
+          "reading_assignment": "OpenStax Managerial Accounting, Ch. 7 (Budgeting)",
+          "pdf_filename": "openstax_managerial_accounting_vol2.pdf",
+          "key_concepts": "Operating vs. Financial Budgets, Cash Budget, Static vs. Flexible Budgets, Zero-Based Budgeting"
+        },
+        {
+          "unit_number": 5,
+          "title": "Standard Costs & Variance Analysis",
+          "reading_assignment": "OpenStax Managerial Accounting, Ch. 8 (Standard Costs and Variances)",
+          "pdf_filename": "openstax_managerial_accounting_vol2.pdf",
+          "key_concepts": "Direct Materials Price & Quantity Variances, Direct Labor Rate & Efficiency Variances, Variable Overhead Variances"
+        },
+        {
+          "unit_number": 6,
+          "title": "Responsibility Accounting & Short-Term Decision Analysis",
+          "reading_assignment": "OpenStax Managerial Accounting, Ch. 9–10 (Responsibility Accounting and Decentralization; Short-Term Decision Making)",
+          "pdf_filename": "openstax_managerial_accounting_vol2.pdf",
+          "key_concepts": "ROI, Residual Income, Transfer Pricing, Make-or-Buy, Special Orders, Sunk Costs vs. Relevant Costs"
+        }
+      ]
+    },
+    {
+      "code": "MBA-505",
+      "title": "Corporate Finance",
+      "track": "CORE",
+      "credits": 3,
+      "description": "Master time value of money, bond and equity valuation, capital budgeting (NPV/IRR), CAPM, WACC, and optimal capital structure.",
+      "oer_source_title": "OpenStax Principles of Finance & MIT OCW 15.401 (Finance Theory I)",
+      "oer_url": "https://openstax.org/details/books/principles-finance",
+      "prerequisites": ["MBA-501", "MBA-503"],
+      "units": [
+        {
+          "unit_number": 1,
+          "title": "Time Value of Money & Discounted Cash Flow",
+          "reading_assignment": "OpenStax Principles of Finance, Ch. 7–9 (Time Value of Money I & II; Annuities and Perpetuities)",
+          "pdf_filename": "openstax_principles_of_finance.pdf",
+          "key_concepts": "Present Value, Future Value, Effective Annual Rate (EAR), Annuities, Perpetuities, Compounding Frequency"
+        },
+        {
+          "unit_number": 2,
+          "title": "Bond Valuation & Term Structure of Interest Rates",
+          "reading_assignment": "OpenStax Principles of Finance, Ch. 10 (Bonds and Bond Valuation) & MIT OCW 15.401 Fixed Income",
+          "pdf_filename": "openstax_principles_of_finance.pdf",
+          "key_concepts": "Yield to Maturity (YTM), Coupon Rate vs. Current Yield, Duration, Credit Spreads, Yield Curve Shapes"
+        },
+        {
+          "unit_number": 3,
+          "title": "Equity Valuation & Dividend Discount Models",
+          "reading_assignment": "OpenStax Principles of Finance, Ch. 11 (Stocks and Stock Valuation)",
+          "pdf_filename": "openstax_principles_of_finance.pdf",
+          "key_concepts": "Gordon Growth Model, Multi-Stage Dividend Discount, Free Cash Flow to Firm (FCFF), Price-Earnings Multiples"
+        },
+        {
+          "unit_number": 4,
+          "title": "Risk, Return & Capital Asset Pricing Model (CAPM)",
+          "reading_assignment": "OpenStax Principles of Finance, Ch. 12–13 (Historical Performance; Statistical Analysis of Risk & Return)",
+          "pdf_filename": "openstax_principles_of_finance.pdf",
+          "key_concepts": "Systematic vs. Idiosyncratic Risk, Portfolio Diversification, Beta, Security Market Line, CAPM, Sharpe Ratio"
+        },
+        {
+          "unit_number": 5,
+          "title": "Cost of Capital (WACC) & Capital Budgeting (NPV/IRR)",
+          "reading_assignment": "OpenStax Principles of Finance, Ch. 14–16 (Regression & Cost of Capital; Capital Budgeting)",
+          "pdf_filename": "openstax_principles_of_finance.pdf",
+          "key_concepts": "Weighted Average Cost of Capital, Tax Shield of Debt, Net Present Value (NPV), Internal Rate of Return (IRR), Profitability Index"
+        },
+        {
+          "unit_number": 6,
+          "title": "Capital Structure, Modigliani-Miller & Payout Policy",
+          "reading_assignment": "OpenStax Principles of Finance, Ch. 17–19 (Capital Structure; Working Capital; Dividends)",
+          "pdf_filename": "openstax_principles_of_finance.pdf",
+          "key_concepts": "Modigliani-Miller Theorems, Trade-Off Theory, Pecking Order Theory, Financial Distress Costs, Share Repurchases"
+        }
+      ]
+    },
+    {
+      "code": "MBA-506",
+      "title": "Marketing Management",
+      "track": "CORE",
+      "credits": 3,
+      "description": "Design customer-centric growth engines using market segmentation, positioning, pricing strategy, brand equity, and omnichannel distribution.",
+      "oer_source_title": "OpenStax Principles of Marketing",
+      "oer_url": "https://openstax.org/details/books/principles-marketing",
+      "prerequisites": ["MBA-502"],
+      "units": [
+        {
+          "unit_number": 1,
+          "title": "Marketing Strategy, Value Creation & Market Research",
+          "reading_assignment": "OpenStax Principles of Marketing, Ch. 1–2 & Ch. 5 (Strategic Planning; Market Research)",
+          "pdf_filename": "openstax_principles_of_marketing.pdf",
+          "key_concepts": "Customer Value Proposition, Marketing Mix (4Ps), SWOT & BCG Matrix, Primary vs. Secondary Research"
+        },
+        {
+          "unit_number": 2,
+          "title": "Consumer & B2B Buying Behavior",
+          "reading_assignment": "OpenStax Principles of Marketing, Ch. 3–4 (Consumer Markets; Business-to-Business Markets)",
+          "pdf_filename": "openstax_principles_of_marketing.pdf",
+          "key_concepts": "Buyer Decision Journey, Cognitive Dissonance, B2B Buying Center, Derived Demand, Switching Costs"
+        },
+        {
+          "unit_number": 3,
+          "title": "Segmentation, Targeting & Positioning (STP)",
+          "reading_assignment": "OpenStax Principles of Marketing, Ch. 6 (Market Segmentation, Targeting, and Positioning)",
+          "pdf_filename": "openstax_principles_of_marketing.pdf",
+          "key_concepts": "Demographic/Psychographic/Behavioral Segmentation, Concentrated vs. Differentiated Targeting, Perceptual Maps"
+        },
+        {
+          "unit_number": 4,
+          "title": "Product Lifecycle, Innovation & Brand Equity",
+          "reading_assignment": "OpenStax Principles of Marketing, Ch. 7–9 (Product Strategy; New Product Development; Branding)",
+          "pdf_filename": "openstax_principles_of_marketing.pdf",
+          "key_concepts": "Product Lifecycle Stages, Diffusion of Innovations, Brand Equity, Line Extensions, Cannibalization"
+        },
+        {
+          "unit_number": 5,
+          "title": "Strategic Pricing & Revenue Management",
+          "reading_assignment": "OpenStax Principles of Marketing, Ch. 12 (Pricing Strategies)",
+          "pdf_filename": "openstax_principles_of_marketing.pdf",
+          "key_concepts": "Value-Based vs. Cost-Plus Pricing, Price Skimming vs. Penetration, Dynamic Pricing, Psychological Pricing"
+        },
+        {
+          "unit_number": 6,
+          "title": "Omnichannel Distribution & Integrated Marketing Communications",
+          "reading_assignment": "OpenStax Principles of Marketing, Ch. 13–17 (Supply Chain & Channels; Integrated Marketing Communications; Digital Marketing)",
+          "pdf_filename": "openstax_principles_of_marketing.pdf",
+          "key_concepts": "Channel Conflict, Intensive/Selective/Exclusive Distribution, Attribution Modeling, CAC & Conversion Funnels"
+        }
+      ]
+    },
+    {
+      "code": "MBA-507",
+      "title": "Operations & Supply Chain Management",
+      "track": "CORE",
+      "credits": 3,
+      "description": "Optimize operational throughput, bottleneck capacity, inventory control, Six Sigma quality, and resilient global supply chains.",
+      "oer_source_title": "MIT OCW 15.761 (Introduction to Operations Management)",
+      "oer_url": "https://ocw.mit.edu/courses/15-761-introduction-to-operations-management-spring-2013/",
+      "prerequisites": ["MBA-503"],
+      "units": [
+        {
+          "unit_number": 1,
+          "title": "Process Analysis, Bottlenecks & Little's Law",
+          "reading_assignment": "MIT OCW 15.761, Module 1 (Process Analysis and Flow Time)",
+          "pdf_filename": "mit_15_761_operations_management.pdf",
+          "key_concepts": "Little's Law (L = lambda * W), Cycle Time, Bottleneck Utilization, Process Capacity, Flow Efficiency"
+        },
+        {
+          "unit_number": 2,
+          "title": "Queueing Theory & Service Operations",
+          "reading_assignment": "MIT OCW 15.761, Module 2 (Managing Variability and Queueing Systems)",
+          "pdf_filename": "mit_15_761_operations_management.pdf",
+          "key_concepts": "M/M/1 & M/M/s Queues, Arrival & Service Variability, Pooling Benefits, Kingman's Formula, Wait-Time Economics"
+        },
+        {
+          "unit_number": 3,
+          "title": "Inventory Management: EOQ & Newsvendor Models",
+          "reading_assignment": "MIT OCW 15.761, Module 3 (Deterministic and Stochastic Inventory Control)",
+          "pdf_filename": "mit_15_761_operations_management.pdf",
+          "key_concepts": "Economic Order Quantity (EOQ), Reorder Point, Safety Stock, Newsvendor Critical Ratio, Overage vs. Underage Cost"
+        },
+        {
+          "unit_number": 4,
+          "title": "Lean Operations & Statistical Quality Control",
+          "reading_assignment": "MIT OCW 15.761, Module 4 (Lean Manufacturing, Toyota Production System & Six Sigma)",
+          "pdf_filename": "mit_15_761_operations_management.pdf",
+          "key_concepts": "Just-in-Time (JIT), Kanban, Muda (Waste), Process Capability (Cpk), X-bar & R Control Charts, Six Sigma"
+        },
+        {
+          "unit_number": 5,
+          "title": "Supply Chain Coordination & Bullwhip Effect",
+          "reading_assignment": "MIT OCW 15.761, Module 5 (Supply Chain Dynamics and Contracting)",
+          "pdf_filename": "mit_15_761_operations_management.pdf",
+          "key_concepts": "Bullwhip Effect, Risk Pooling, Postponement, Buyback & Revenue-Sharing Contracts, Double Marginalization"
+        },
+        {
+          "unit_number": 6,
+          "title": "Revenue Management & Capacity Allocation",
+          "reading_assignment": "MIT OCW 15.761, Module 6 (Capacity Allocation, Overbooking & Dynamic Pricing)",
+          "pdf_filename": "mit_15_761_operations_management.pdf",
+          "key_concepts": "Littlewood's Rule, Booking Limits, Protection Levels, Overbooking Optimization, Network Capacity"
+        }
+      ]
+    },
+    {
+      "code": "MBA-508",
+      "title": "Organizational Behavior & Leadership",
+      "track": "CORE",
+      "credits": 3,
+      "description": "Lead high-performing teams through motivation theory, organizational culture, decision biases, negotiation, and change management.",
+      "oer_source_title": "OpenStax Organizational Behavior",
+      "oer_url": "https://openstax.org/details/books/organizational-behavior",
+      "prerequisites": [],
+      "units": [
+        {
+          "unit_number": 1,
+          "title": "Individual Differences, Perception & Decision Biases",
+          "reading_assignment": "OpenStax Organizational Behavior, Ch. 1–3 & Ch. 6 (Management & OB; Individual Differences; Perception & Decision Making)",
+          "pdf_filename": "openstax_organizational_behavior.pdf",
+          "key_concepts": "Big Five Personality, Attribution Theory, Anchoring & Confirmation Bias, Bounded Rationality, Escalation of Commitment"
+        },
+        {
+          "unit_number": 2,
+          "title": "Motivation Theories & Incentive Design",
+          "reading_assignment": "OpenStax Organizational Behavior, Ch. 7–8 (Work Motivation; Performance Appraisal & Rewards)",
+          "pdf_filename": "openstax_organizational_behavior.pdf",
+          "key_concepts": "Expectancy Theory, Equity Theory, Goal-Setting Theory, Self-Determination Theory, Principal-Agent Incentives"
+        },
+        {
+          "unit_number": 3,
+          "title": "Team Dynamics, Psychological Safety & Communication",
+          "reading_assignment": "OpenStax Organizational Behavior, Ch. 9–11 (Group Dynamics; Understanding Teams; Communication)",
+          "pdf_filename": "openstax_organizational_behavior.pdf",
+          "key_concepts": "Tuckman's Stages, Groupthink, Social Loafing, Psychological Safety, Cross-Functional Team Design"
+        },
+        {
+          "unit_number": 4,
+          "title": "Leadership Models, Power & Influence",
+          "reading_assignment": "OpenStax Organizational Behavior, Ch. 12–13 (Leadership; Organizational Power and Politics)",
+          "pdf_filename": "openstax_organizational_behavior.pdf",
+          "key_concepts": "Transformational vs. Transactional Leadership, Path-Goal Theory, French & Raven's Bases of Power, Influence Tactics"
+        },
+        {
+          "unit_number": 5,
+          "title": "Conflict Resolution & Principled Negotiation",
+          "reading_assignment": "OpenStax Organizational Behavior, Ch. 14 (Conflict and Negotiations)",
+          "pdf_filename": "openstax_organizational_behavior.pdf",
+          "key_concepts": "BATNA, Reservation Price, ZOPA, Distributive vs. Integrative Bargaining, Task vs. Relationship Conflict"
+        },
+        {
+          "unit_number": 6,
+          "title": "Organizational Structure, Culture & Change Management",
+          "reading_assignment": "OpenStax Organizational Behavior, Ch. 15–17 (Organizational Structure; Organizational Culture; Organizational Change)",
+          "pdf_filename": "openstax_organizational_behavior.pdf",
+          "key_concepts": "Mechanistic vs. Organic Structures, Matrix Organizations, Schein's Levels of Culture, Kotter's 8-Step Change Model"
+        }
+      ]
+    },
+    {
+      "code": "MBA-509",
+      "title": "Competitive Strategy",
+      "track": "CORE",
+      "credits": 3,
+      "description": "Integrate finance, marketing, and operations into durable competitive advantage through industry analysis, corporate diversification, and global strategy.",
+      "oer_source_title": "OpenStax Principles of Management & Saylor Strategic Management",
+      "oer_url": "https://openstax.org/details/books/principles-management",
+      "prerequisites": ["MBA-504", "MBA-505", "MBA-506"],
+      "units": [
+        {
+          "unit_number": 1,
+          "title": "Industry Structure & Porter's Five Forces",
+          "reading_assignment": "Saylor Strategic Management, Ch. 1–3 & OpenStax Principles of Management, Ch. 8 (External & Industry Analysis)",
+          "pdf_filename": "saylor_strategic_management.pdf",
+          "key_concepts": "Porter's Five Forces, Barriers to Entry, Switching Costs, Complementors, Strategic Groups, Value Net"
+        },
+        {
+          "unit_number": 2,
+          "title": "Resource-Based View & VRIO Framework",
+          "reading_assignment": "Saylor Strategic Management, Ch. 4 (Managing Firm Resources & Capabilities)",
+          "pdf_filename": "saylor_strategic_management.pdf",
+          "key_concepts": "VRIO Framework, Core Competencies, Value Chain Analysis, Dynamic Capabilities, Causal Ambiguity"
+        },
+        {
+          "unit_number": 3,
+          "title": "Business-Level Strategy: Cost Leadership & Differentiation",
+          "reading_assignment": "Saylor Strategic Management, Ch. 5 & OpenStax Principles of Management, Ch. 9 (Generic Competitive Strategies)",
+          "pdf_filename": "saylor_strategic_management.pdf",
+          "key_concepts": "Cost Leadership, Differentiation, Focus Strategy, Stuck in the Middle, Blue Ocean Strategy, Value Innovation"
+        },
+        {
+          "unit_number": 4,
+          "title": "Competitive Dynamics & Platform Economics",
+          "reading_assignment": "Saylor Strategic Management, Ch. 6 (Supporting Competitive Advantage & Rivalry)",
+          "pdf_filename": "saylor_strategic_management.pdf",
+          "key_concepts": "First-Mover Advantage, Network Effects, Two-Sided Markets, Disruptive Innovation, Switching Lock-In"
+        },
+        {
+          "unit_number": 5,
+          "title": "Corporate Strategy: Vertical Integration, M&A & Diversification",
+          "reading_assignment": "Saylor Strategic Management, Ch. 8 (Selecting Corporate-Level Strategies)",
+          "pdf_filename": "saylor_strategic_management.pdf",
+          "key_concepts": "Transaction Cost Economics, Make-vs-Buy Integration, Related vs. Unrelated Diversification, Synergy Valuation, Alliances"
+        },
+        {
+          "unit_number": 6,
+          "title": "Global Strategy & Strategy Execution",
+          "reading_assignment": "Saylor Strategic Management, Ch. 7 & Ch. 9–10 (International Strategy; Governance & Balanced Scorecard)",
+          "pdf_filename": "saylor_strategic_management.pdf",
+          "key_concepts": "Integration-Responsiveness Framework, CAGE Distance, Balanced Scorecard, Corporate Governance, Agency Costs"
+        }
+      ]
+    },
+    {
+      "code": "ENT-601",
+      "title": "New Venture Creation & Lean Startup",
+      "track": "ENTREPRENEURSHIP",
+      "credits": 3,
+      "description": "Validate high-potential venture opportunities through customer discovery, MVP experimentation, unit economics (LTV/CAC), and scalable go-to-market design.",
+      "oer_source_title": "OpenStax Entrepreneurship & MIT OCW 15.390 (New Enterprises)",
+      "oer_url": "https://openstax.org/details/books/entrepreneurship",
+      "prerequisites": ["MBA-506"],
+      "units": [
+        {
+          "unit_number": 1,
+          "title": "Opportunity Recognition & Beachhead Market Sizing",
+          "reading_assignment": "OpenStax Entrepreneurship, Ch. 1–4 & MIT OCW 15.390 (Market Segmentation & TAM/SAM/SOM)",
+          "pdf_filename": "openstax_entrepreneurship.pdf",
+          "key_concepts": "TAM / SAM / SOM, Beachhead Market, Jobs-to-be-Done, Painkiller vs. Vitamin, Problem-Solution Fit"
+        },
+        {
+          "unit_number": 2,
+          "title": "Customer Discovery & Lean Startup Experimentation",
+          "reading_assignment": "OpenStax Entrepreneurship, Ch. 5–6 (Design Thinking & Lean Problem Solving)",
+          "pdf_filename": "openstax_entrepreneurship.pdf",
+          "key_concepts": "Build-Measure-Learn Loop, Minimum Viable Product (MVP), Hypothesis Testing, Pivot vs. Persevere, Mom Test Interviews"
+        },
+        {
+          "unit_number": 3,
+          "title": "Business Model Canvas & Revenue Architecture",
+          "reading_assignment": "OpenStax Entrepreneurship, Ch. 11 (Business Model and Plan)",
+          "pdf_filename": "openstax_entrepreneurship.pdf",
+          "key_concepts": "Business Model Canvas, SaaS vs. Marketplace vs. Transactional Models, Gross Margin Structure, Network Effects"
+        },
+        {
+          "unit_number": 4,
+          "title": "Startup Unit Economics: LTV, CAC & Payback Period",
+          "reading_assignment": "MIT OCW 15.390 (Unit Economics, LTV/CAC & Cohort Retention)",
+          "pdf_filename": "openstax_entrepreneurship.pdf",
+          "key_concepts": "Customer Acquisition Cost (CAC), Lifetime Value (LTV), LTV:CAC Ratio, Gross Margin-Adjusted LTV, CAC Payback Months"
+        },
+        {
+          "unit_number": 5,
+          "title": "Burn Rate, Runway & Bootstrapping Discipline",
+          "reading_assignment": "OpenStax Entrepreneurship, Ch. 9 (Entrepreneurial Finance and Accounting)",
+          "pdf_filename": "openstax_entrepreneurship.pdf",
+          "key_concepts": "Gross Burn vs. Net Burn, Cash Runway, Zero-Cash Date, Default Alive vs. Default Dead, Working Capital Conversion"
+        },
+        {
+          "unit_number": 6,
+          "title": "Go-to-Market Execution & Product-Market Fit",
+          "reading_assignment": "OpenStax Entrepreneurship, Ch. 8 & Ch. 12 (Entrepreneurial Marketing; Building Networks and Launching)",
+          "pdf_filename": "openstax_entrepreneurship.pdf",
+          "key_concepts": "Product-Market Fit Signals, Viral Coefficient (K-Factor), Sales Velocity, Founder-Led Sales, Channel Scaling"
+        }
+      ]
+    },
+    {
+      "code": "ENT-602",
+      "title": "Entrepreneurial Finance & Venture Capital",
+      "track": "ENTREPRENEURSHIP",
+      "credits": 3,
+      "description": "Navigate startup fundraising from pre-seed SAFEs to Series A priced rounds, cap table modeling, option pools, term sheets, and exit waterfalls.",
+      "oer_source_title": "MIT OCW 15.431 (Entrepreneurial Finance and Venture Capital)",
+      "oer_url": "https://ocw.mit.edu/courses/15-431-entrepreneurial-finance-spring-2011/",
+      "prerequisites": ["MBA-505"],
+      "units": [
+        {
+          "unit_number": 1,
+          "title": "Venture Capital Ecosystem & Fund Economics",
+          "reading_assignment": "MIT OCW 15.431, Module 1 (VC Fund Structure, GP/LP Economics & Power Law Returns)",
+          "pdf_filename": "mit_15_431_entrepreneurial_finance.pdf",
+          "key_concepts": "Limited Partners vs. General Partners, 2-and-20 Fee/Carry Structure, J-Curve, Power Law Distribution, TVPI & DPI"
+        },
+        {
+          "unit_number": 2,
+          "title": "Early-Stage Instruments: Convertible Notes & SAFEs",
+          "reading_assignment": "MIT OCW 15.431, Module 2 (Seed Financing, Convertible Debt & Post-Money SAFEs)",
+          "pdf_filename": "mit_15_431_entrepreneurial_finance.pdf",
+          "key_concepts": "Valuation Cap, Discount Rate, Pre-Money vs. Post-Money SAFE, Interest Accrual, Conversion Mechanics at Priced Round"
+        },
+        {
+          "unit_number": 3,
+          "title": "Startup Valuation: VC Method & Risk-Adjusted DCF",
+          "reading_assignment": "MIT OCW 15.431, Module 3 (Venture Valuation Methodologies)",
+          "pdf_filename": "mit_15_431_entrepreneurial_finance.pdf",
+          "key_concepts": "VC Method, Terminal Exit Multiple, Target IRR, Pre-Money vs. Post-Money Valuation, First Chicago Method"
+        },
+        {
+          "unit_number": 4,
+          "title": "Cap Table Modeling, Dilution & Option Pool Shuffles",
+          "reading_assignment": "MIT OCW 15.431, Module 4 (Capitalization Tables & Ownership Dilution)",
+          "pdf_filename": "mit_15_431_entrepreneurial_finance.pdf",
+          "key_concepts": "Fully Diluted Shares, Price Per Share, Unallocated Option Pool Expansion, Anti-Dilution (Broad-Based Weighted Average vs. Full Ratchet)"
+        },
+        {
+          "unit_number": 5,
+          "title": "Term Sheet Economics & Governance Rights",
+          "reading_assignment": "MIT OCW 15.431, Module 5 (Term Sheets, Control Provisions & Protective Provisions)",
+          "pdf_filename": "mit_15_431_entrepreneurial_finance.pdf",
+          "key_concepts": "Protective Provisions, Board Composition, Drag-Along & Tag-Along Rights, Pro-Rata Rights, Vesting & Cliff Schedules"
+        },
+        {
+          "unit_number": 6,
+          "title": "Liquidation Preferences & Exit Waterfall Analysis",
+          "reading_assignment": "MIT OCW 15.431, Module 6 (Exits, M&A Waterfalls & IPO Mechanics)",
+          "pdf_filename": "mit_15_431_entrepreneurial_finance.pdf",
+          "key_concepts": "1x Non-Participating Preferred, Participating Preferred & Caps, Conversion Threshold, Exit Waterfall Payouts, Secondary Liquidity"
+        }
+      ]
+    },
+    {
+      "code": "ENT-603",
+      "title": "Business Law, IP & Scaling Operations",
+      "track": "ENTREPRENEURSHIP",
+      "credits": 3,
+      "description": "Protect venture value and scale safely across entity formation, contracts, intellectual property, employment law, securities compliance, and governance.",
+      "oer_source_title": "OpenStax Business Law I Essentials",
+      "oer_url": "https://openstax.org/details/books/business-law-i-essentials",
+      "prerequisites": ["ENT-601"],
+      "units": [
+        {
+          "unit_number": 1,
+          "title": "Entity Formation, Delaware C-Corps & Fiduciary Duties",
+          "reading_assignment": "OpenStax Business Law I Essentials, Ch. 11–12 (Business Organizations; Corporations)",
+          "pdf_filename": "openstax_business_law_i.pdf",
+          "key_concepts": "Sole Proprietorship vs. LLC vs. C-Corp, Piercing the Corporate Veil, Duty of Care & Loyalty, Business Judgment Rule"
+        },
+        {
+          "unit_number": 2,
+          "title": "Contract Law, SaaS Agreements & Remedies",
+          "reading_assignment": "OpenStax Business Law I Essentials, Ch. 7–8 (Contracts; Sales & UCC Article 2)",
+          "pdf_filename": "openstax_business_law_i.pdf",
+          "key_concepts": "Offer, Acceptance, Consideration, Statute of Frauds, Breach & Damages, Indemnification & Limitation of Liability"
+        },
+        {
+          "unit_number": 3,
+          "title": "Intellectual Property: Patents, Trademarks, Copyrights & Trade Secrets",
+          "reading_assignment": "OpenStax Business Law I Essentials, Ch. 5 (Intellectual Property)",
+          "pdf_filename": "openstax_business_law_i.pdf",
+          "key_concepts": "Utility vs. Design Patents, Copyright & Work-for-Hire, Trademark Distinctiveness, Trade Secrets & NDAs, IP Assignment (PIIA)"
+        },
+        {
+          "unit_number": 4,
+          "title": "Employment Law, Independent Contractors & Equity Compensation",
+          "reading_assignment": "OpenStax Business Law I Essentials, Ch. 9–10 (Employment Law; Agency Relationships)",
+          "pdf_filename": "openstax_business_law_i.pdf",
+          "key_concepts": "W-2 vs. 1099 Classification, At-Will Employment, Non-Compete vs. Non-Solicit, 83(b) Election, ISO vs. NSO Options"
+        },
+        {
+          "unit_number": 5,
+          "title": "Securities Regulation, Fundraising Compliance & Privacy",
+          "reading_assignment": "OpenStax Business Law I Essentials, Ch. 13 & Ch. 6 (Securities Regulation; Antitrust & Consumer Protection)",
+          "pdf_filename": "openstax_business_law_i.pdf",
+          "key_concepts": "Regulation D (Rule 506(b) & 506(c)), Accredited Investor Verification, Rule 10b-5 Anti-Fraud, GDPR/CCPA Privacy Compliance"
+        },
+        {
+          "unit_number": 6,
+          "title": "Commercial Disputes, Bankruptcy & Risk Management",
+          "reading_assignment": "OpenStax Business Law I Essentials, Ch. 3–4 & Ch. 14 (Dispute Resolution; Torts; Bankruptcy)",
+          "pdf_filename": "openstax_business_law_i.pdf",
+          "key_concepts": "Arbitration vs. Litigation, Negligence & Product Liability, Chapter 7 vs. Chapter 11 Bankruptcy, D&O Insurance"
+        }
+      ]
+    }
+  ]
+}

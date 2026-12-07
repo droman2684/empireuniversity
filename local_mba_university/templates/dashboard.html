@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Academic Dashboard — Empire MBA University{% endblock %}
+
+{% block content %}
+<section class="card" style="margin-bottom: 1.5rem;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.75rem;">
+    <div>
+      <h1 style="margin: 0; font-size: 1.45rem;">MBA — Entrepreneurship Concentration</h1>
+      <p class="muted" style="margin: 0.2rem 0 0;">100% Exam-Based Mastery &bull; 80% Passing Threshold &bull; 36 Total Credits</p>
+    </div>
+    <div style="text-align: right;">
+      <strong>{{ audit.completion_percent }}% Complete</strong>
+      <div class="muted" style="font-size: 0.85rem;">{{ audit.courses_passed }} / {{ audit.total_courses }} Courses Passed</div>
+    </div>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" style="width: {{ audit.completion_percent }}%;"></div>
+  </div>
+</section>
+
+{% for section_title, course_list in [("Core MBA Curriculum (27 Credits)", core_courses), ("Entrepreneurship Concentration (9 Credits)", ent_courses)] %}
+<section style="margin-bottom: 2rem;">
+  <h2 style="font-size: 1.2rem; margin: 0 0 0.85rem;">{{ section_title }}</h2>
+  <div class="grid-3">
+    {% for c in course_list %}
+    <article class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem;">
+          <span style="font-weight: 700; font-size: 0.9rem; color: var(--primary);">{{ c.code }} &bull; {{ c.credits }} Cr</span>
+          {% if c.status == "PASSED" %}
+            <span class="badge badge-passed">Completed &bull; {{ c.grade.score_percent }}% ({{ c.grade.letter_grade }})</span>
+          {% elif c.status == "LOCKED" %}
+            <span class="badge badge-locked">Locked</span>
+          {% else %}
+            <span class="badge badge-available">In Progress &bull; {{ c.units_passed }}/{{ c.total_units }} Units</span>
+          {% endif %}
+        </div>
+
+        <h3 style="margin: 0 0 0.35rem; font-size: 1.05rem;">{{ c.title }}</h3>
+        <p class="muted" style="margin: 0 0 0.65rem; font-size: 0.88rem;">{{ c.description }}</p>
+        <div class="muted" style="font-size: 0.8rem;"><strong>Text:</strong> {{ c.oer_source_title }}</div>
+
+        {% if c.status == "LOCKED" and c.missing_prerequisites %}
+        <div style="margin-top: 0.65rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;">
+          <span class="muted" style="font-size: 0.78rem; font-weight: 600;">Requires:</span>
+          {% for req in c.missing_prerequisites %}
+            <span class="badge badge-locked">{{ req.code }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      <div>
+        <div class="progress-bar" style="margin-bottom: 0.75rem;">
+          <div class="progress-fill" style="width: {{ ((c.units_passed / c.total_units) * 100) if c.total_units else 0 }}%;"></div>
+        </div>
+        <a href="/course/{{ c.code }}" class="btn {% if c.status != 'LOCKED' %}btn-primary{% endif %}" style="width: 100%;">
+          {% if c.status == "PASSED" %}Review Course &amp; History{% elif c.status == "LOCKED" %}View Syllabus (Locked){% else %}Open Course{% endif %}
+        </a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

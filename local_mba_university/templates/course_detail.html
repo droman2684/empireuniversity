@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block title %}{{ course.code }}: {{ course.title }} — Empire MBA University{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1rem;">
+  <a href="/" class="btn">&larr; Back to Dashboard</a>
+</div>
+
+<section class="card" style="margin-bottom: 1.5rem;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+    <div>
+      <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.35rem;">
+        <span style="font-weight: 700; color: var(--primary);">{{ course.code }} &bull; {{ course.track }} &bull; {{ course.credits }} Credits</span>
+        {% if progress.status == "PASSED" %}
+          <span class="badge badge-passed">Completed</span>
+        {% elif progress.status == "LOCKED" %}
+          <span class="badge badge-locked">Locked</span>
+        {% else %}
+          <span class="badge badge-available">In Progress ({{ progress.units_passed }}/{{ progress.total_units }} Units)</span>
+        {% endif %}
+      </div>
+      <h1 style="margin: 0 0 0.4rem; font-size: 1.5rem;">{{ course.title }}</h1>
+      <p class="muted" style="margin: 0 0 0.5rem;">{{ course.description }}</p>
+      <div style="font-size: 0.88rem;">
+        <strong>Primary Textbook:</strong>
+        <a href="{{ course.oer_url }}" target="_blank" rel="noopener noreferrer">{{ course.oer_source_title }} &nearr;</a>
+      </div>
+    </div>
+
+    <div class="card" style="min-width: 250px; background: var(--surface-alt);">
+      <div style="font-weight: 700; margin-bottom: 0.35rem;">Comprehensive Course Final</div>
+      <div class="muted" style="font-size: 0.82rem; margin-bottom: 0.75rem;">
+        30 questions across all 6 units &bull; 80% required to pass
+      </div>
+      {% if progress.can_take_final %}
+        <a href="/exam/course/{{ course.code }}/final" class="btn btn-primary" style="width: 100%;">
+          {% if progress.final_passed %}Retake Comprehensive Final{% else %}Take Comprehensive Final{% endif %}
+        </a>
+      {% else %}
+        <button type="button" class="btn btn-disabled" disabled style="width: 100%;">
+          {% if progress.status == "LOCKED" %}Locked (Prerequisites){% else %}Pass All 6 Units First{% endif %}
+        </button>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if progress.status == "LOCKED" %}
+  <div style="margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 0.45rem; background: var(--warning-bg); color: var(--warning); font-size: 0.9rem; font-weight: 600;">
+    Course Locked &mdash; Complete required prerequisite(s) first:
+    {% for req in progress.missing_prerequisites %}
+      <a href="/course/{{ req.code }}" style="text-decoration: underline; margin-left: 0.4rem;">{{ req.code }} ({{ req.title }})</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+
+<section style="margin-bottom: 2rem;">
+  <h2 style="font-size: 1.2rem; margin: 0 0 0.85rem;">Course Units (6 Units)</h2>
+  <div style="display: flex; flex-direction: column; gap: 1rem;">
+    {% for u in units %}
+    <article class="card">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+        <div style="flex: 1; min-width: 260px;">
+          <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.3rem;">
+            <span style="font-weight: 700; color: var(--primary);">Unit {{ u.unit_number }}</span>
+            {% if u.is_self_contained %}
+              <span class="badge badge-lecture">Self-Contained Lecture{% if u.estimated_minutes %} &bull; ~{{ u.estimated_minutes }} min{% endif %}</span>
+            {% endif %}
+            {% if u.passed %}
+              <span class="badge badge-passed">Passed (Best: {{ u.best_score }}%)</span>
+            {% elif u.best_score is not none %}
+              <span class="badge badge-failed">Best: {{ u.best_score }}% (&lt;80%)</span>
+            {% else %}
+              <span class="badge badge-locked">Not Attempted</span>
+            {% endif %}
+          </div>
+          <h3 style="margin: 0 0 0.35rem; font-size: 1.08rem;">{{ u.title }}</h3>
+          <div style="font-size: 0.88rem; margin-bottom: 0.3rem;">
+            {% if u.is_self_contained %}
+              <strong>Textbook Covered in Lecture:</strong> {{ u.reading_assignment }} <span class="muted">(No textbook reading needed)</span>
+            {% else %}
+              <strong>Reading Assignment:</strong> {{ u.reading_assignment }}
+            {% endif %}
+          </div>
+          <div class="muted" style="font-size: 0.85rem;">
+            <strong>Key Concepts &amp; Formulas:</strong> {{ u.key_concepts }}
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.5rem; min-width: 195px;">
+          {% if u.has_lesson %}
+            <a href="/lesson/{{ u.id }}" class="btn {% if u.is_self_contained %}btn-accent{% endif %}">
+              {% if u.is_self_contained %}Read Lecture &amp; Q&amp;A{% else %}Study Lesson &amp; Walkthrough{% endif %}
+            </a>
+          {% endif %}
+
+          {% if progress.status == "LOCKED" %}
+            <button type="button" class="btn btn-disabled" disabled>Take Unit Exam (Locked)</button>
+          {% else %}
+            <a href="/exam/unit/{{ u.id }}" class="btn btn-primary">
+              {% if u.passed %}Retake Unit Exam{% else %}Take Unit Exam{% endif %}
+            </a>
+          {% endif %}
+
+          {% if u.pdf_available and not u.is_self_contained %}
+            <a href="/static/textbooks/{{ u.pdf_filename }}" target="_blank" class="btn">Open Local PDF &nearr;</a>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if u.pdf_available %}
+      <details style="margin-top: 0.85rem;">
+        <summary style="cursor: pointer; font-size: 0.84rem; font-weight: 600; color: {% if u.is_self_contained %}var(--text-muted){% else %}var(--primary){% endif %};">
+          {% if u.is_self_contained %}
+            Optional Reference Textbook PDF ({{ u.pdf_filename }} &mdash; already covered in lecture)
+          {% else %}
+            Embedded Textbook Viewer ({{ u.pdf_filename }})
+          {% endif %}
+        </summary>
+        <div style="margin-top: 0.5rem;">
+          {% if u.is_self_contained %}
+            <a href="/static/textbooks/{{ u.pdf_filename }}" target="_blank" class="btn" style="margin-bottom: 0.5rem; font-size: 0.8rem;">Open PDF in New Tab &nearr;</a>
+          {% endif %}
+          <iframe
+            src="/static/textbooks/{{ u.pdf_filename }}"
+            title="{{ u.pdf_filename }}"
+            style="width: 100%; height: 520px; margin-top: 0.35rem; border: 1px solid var(--border); border-radius: 0.45rem;"
+          ></iframe>
+        </div>
+      </details>
+      {% else %}
+      <div class="muted" style="margin-top: 0.7rem; font-size: 0.8rem;">
+        Local PDF: Drop <code>{{ u.pdf_filename }}</code> into <code>static/textbooks/</code> to enable the built-in viewer.
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="card">
+  <h2 style="font-size: 1.1rem; margin: 0 0 0.75rem;">Past Exam Attempt History</h2>
+  {% if attempts %}
+  <div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem;">
+      <thead>
+        <tr style="text-align: left; border-bottom: 1px solid var(--border);">
+          <th style="padding: 0.5rem;">Timestamp (UTC)</th>
+          <th style="padding: 0.5rem;">Exam</th>
+          <th style="padding: 0.5rem;">Score</th>
+          <th style="padding: 0.5rem;">Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in attempts %}
+        <tr style="border-bottom: 1px solid var(--border);">
+          <td style="padding: 0.5rem;" class="muted">{{ a.timestamp[:19] }}</td>
+          <td style="padding: 0.5rem; font-weight: 600;">{{ a.exam_label }}</td>
+          <td style="padding: 0.5rem;">{{ "%.1f"|format(a.score_percent) }}%</td>
+          <td style="padding: 0.5rem;">
+            {% if a.passed %}
+              <span class="badge badge-passed">Passed</span>
+            {% else %}
+              <span class="badge badge-failed">Not Passed</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted" style="margin: 0; font-size: 0.88rem;">No exam attempts recorded for this course yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

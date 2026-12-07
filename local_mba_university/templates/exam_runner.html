@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}
+  {% if mode == "results" %}Exam Results{% else %}{{ exam.course_code }} Exam{% endif %} — Empire MBA University
+{% endblock %}
+
+{% block content %}
+{% if mode == "take" %}
+<div style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+  <a href="/course/{{ exam.course_code }}" class="btn">&larr; Back to {{ exam.course_code }}</a>
+  <span class="muted" style="font-size: 0.88rem;">Passing Threshold: 80%</span>
+</div>
+
+<section class="card" style="margin-bottom: 1.25rem; position: sticky; top: 64px; z-index: 50;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem;">
+    <div>
+      <strong style="color: var(--primary);">{{ exam.course_code }}: {{ exam.course_title }}</strong>
+      <div class="muted" style="font-size: 0.88rem;">
+        {% if exam.is_final_exam %}Comprehensive Course Final Exam{% else %}Unit Exam{% endif %} &bull; {{ exam.total_questions }} Questions
+      </div>
+    </div>
+    <div style="font-weight: 700; font-size: 0.95rem;">
+      Answered: <span id="answered-count">0</span> / {{ exam.total_questions }}
+    </div>
+  </div>
+  <div class="progress-bar">
+    <div id="exam-progress-fill" class="progress-fill" style="width: 0%;"></div>
+  </div>
+</section>
+
+<form method="post" action="/exam/submit" id="exam-form">
+  <input type="hidden" name="session_id" value="{{ exam.session_id }}" />
+
+  <div style="display: flex; flex-direction: column; gap: 1rem;">
+    {% for q in exam.questions %}
+    <article class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
+        <span style="font-weight: 700; color: var(--primary);">Question {{ q.question_index }} of {{ exam.total_questions }}</span>
+        <span class="badge {% if q.question_type == 'DYNAMIC_MATH' %}badge-available{% else %}badge-locked{% endif %}">
+          {% if q.question_type == 'DYNAMIC_MATH' %}Quantitative{% else %}Conceptual{% endif %}
+        </span>
+      </div>
+      <p style="margin: 0 0 0.85rem; font-weight: 500;">{{ q.question_text }}</p>
+      <div style="display: flex; flex-direction: column; gap: 0.45rem;">
+        {% for opt in q.options %}
+        <label style="display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 0.45rem; cursor: pointer;">
+          <input
+            type="radio"
+            name="{{ q.q_key }}"
+            value="{{ opt }}"
+            required
+            onchange="updateExamProgress()"
+            style="margin-top: 0.25rem;"
+          />
+          <span>{{ opt }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+    <button type="submit" class="btn btn-primary" style="padding: 0.7rem 1.6rem; font-size: 1rem;">
+      Submit Exam for Grading
+    </button>
+  </div>
+</form>
+
+<script>
+  function updateExamProgress() {
+    const total = {{ exam.total_questions }};
+    const checked = document.querySelectorAll('#exam-form input[type="radio"]:checked').length;
+    document.getElementById("answered-count").textContent = checked;
+    const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+    document.getElementById("exam-progress-fill").style.width = pct + "%";
+  }
+</script>
+
+{% else %}
+<section class="card" style="margin-bottom: 1.5rem;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+    <div>
+      <div style="font-weight: 700; color: var(--primary); margin-bottom: 0.25rem;">
+        {{ result.course_code }}: {{ result.course_title }} &bull;
+        {% if result.is_final_exam %}Comprehensive Final{% else %}Unit Exam{% endif %}
+      </div>
+      <h1 style="margin: 0 0 0.35rem; font-size: 1.6rem;">
+        Score: {{ "%.1f"|format(result.score_percent) }}%
+        ({{ result.correct_count }} / {{ result.total_questions }})
+      </h1>
+      <div>
+        {% if result.passed %}
+          <span class="badge badge-passed">Passed (&ge; 80% Mastery Achieved)</span>
+        {% else %}
+          <span class="badge badge-failed">Not Passed (80% Required)</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+      <a href="/course/{{ result.course_code }}" class="btn btn-primary">Back to {{ result.course_code }}</a>
+      {% if not result.passed %}
+        {% if result.is_final_exam %}
+          <a href="/exam/course/{{ result.course_code }}/final" class="btn">Retake Final Exam</a>
+        {% else %}
+          <a href="/exam/unit/{{ result.unit_id }}" class="btn">Retake Unit Exam</a>
+        {% endif %}
+      {% endif %}
+      <a href="/" class="btn">Dashboard</a>
+    </div>
+  </div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 0.9rem;">
+  <h2 style="font-size: 1.2rem; margin: 0;">Question-by-Question Breakdown</h2>
+  {% for item in result.breakdown %}
+  <article class="card" style="border-left: 4px solid {% if item.is_correct %}var(--success){% else %}var(--danger){% endif %};">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+      <strong>Question {{ item.question_index }}</strong>
+      {% if item.is_correct %}
+        <span class="badge badge-passed">Correct</span>
+      {% else %}
+        <span class="badge badge-failed">Missed</span>
+      {% endif %}
+    </div>
+    <p style="margin: 0 0 0.6rem;">{{ item.question_text }}</p>
+    <div style="font-size: 0.9rem; margin-bottom: 0.4rem;">
+      <strong>Your Answer:</strong> {{ item.selected_answer or "No answer selected" }}
+      {% if not item.is_correct %}
+        &nbsp;&bull;&nbsp; <strong>Correct Answer:</strong> <span style="color: var(--success); font-weight: 600;">{{ item.correct_answer }}</span>
+      {% endif %}
+    </div>
+    <div class="muted" style="font-size: 0.88rem; background: var(--surface-alt); padding: 0.6rem 0.75rem; border-radius: 0.4rem;">
+      <strong>Explanation:</strong> {{ item.explanation }}
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

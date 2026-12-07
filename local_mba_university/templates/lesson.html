@@ -1,0 +1,335 @@
+{% extends "base.html" %}
+{% block title %}Unit {{ unit.unit_number }} Lesson: {{ unit.title }} — Empire MBA University{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+  <a href="/course/{{ course.code }}" class="btn">&larr; Back to {{ course.code }}</a>
+  <div style="display: flex; gap: 0.5rem;">
+    {% if prev_unit_id %}
+      <a href="/lesson/{{ prev_unit_id }}" class="btn">&larr; Previous Unit</a>
+    {% endif %}
+    {% if next_unit_id %}
+      <a href="/lesson/{{ next_unit_id }}" class="btn">Next Unit &rarr;</a>
+    {% endif %}
+  </div>
+</div>
+
+<section class="card" style="margin-bottom: 1.25rem;">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin-bottom: 0.35rem;">
+    <span style="font-weight: 700; color: var(--primary);">
+      {{ course.code }}: {{ course.title }} &bull; Unit {{ unit.unit_number }}
+    </span>
+    {% if lesson.self_contained %}
+      <span class="badge badge-lecture">Self-Contained Written Lecture &amp; Q&amp;A</span>
+    {% endif %}
+    {% if lesson.estimated_minutes %}
+      <span class="badge badge-locked">~{{ lesson.estimated_minutes }} min study</span>
+    {% endif %}
+  </div>
+  <h1 style="margin: 0 0 0.45rem; font-size: 1.55rem;">{{ unit.title }}</h1>
+  <div class="muted" style="font-size: 0.88rem;">
+    {% if lesson.self_contained %}
+      <strong>Replaces Required Textbook Reading:</strong> {{ lesson.chapter_coverage or unit.reading_assignment }}
+    {% else %}
+      <strong>Textbook Reference:</strong> {{ unit.reading_assignment }}
+    {% endif %}
+  </div>
+
+  {% if lesson.self_contained %}
+  <nav class="lecture-nav" aria-label="Lesson sections">
+    <a href="#lecture">Written Lecture</a>
+    {% if lesson.walkthrough %}<a href="#walkthroughs">Worked Examples</a>{% endif %}
+    {% if lesson.glossary %}<a href="#glossary">Key Terms</a>{% endif %}
+    {% if lesson.common_pitfalls %}<a href="#pitfalls">Exam Pitfalls</a>{% endif %}
+    {% if lesson.qa_drills %}<a href="#qa-check">Practice Q&amp;A ({{ lesson.qa_drills|length }})</a>{% endif %}
+    {% if lesson.videos %}<a href="#videos">Videos</a>{% endif %}
+    <a href="#unit-exam">Unit Exam</a>
+  </nav>
+  {% endif %}
+</section>
+
+<section class="card lesson-prose" style="margin-bottom: 1.25rem;">
+  <h2 style="font-size: 1.15rem; margin: 0 0 0.5rem;">Executive Summary</h2>
+  <p style="margin: 0;">{{ lesson.overview }}</p>
+
+  {% if lesson.learning_objectives %}
+  <div style="margin-top: 0.95rem; padding-top: 0.85rem; border-top: 1px solid var(--border);">
+    <div style="font-weight: 700; font-size: 0.92rem; margin-bottom: 0.45rem; color: var(--primary);">
+      What You Will Master in This Lecture
+    </div>
+    <ul style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.92rem;">
+      {% for obj in lesson.learning_objectives %}
+        <li>{{ obj }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</section>
+
+{% if lesson.sections %}
+<section id="lecture" style="display: flex; flex-direction: column; gap: 1.15rem; margin-bottom: 1.25rem;">
+  {% for sec in lesson.sections %}
+  <article class="card lesson-prose">
+    {% if sec.chapter_tag %}
+      <span class="chapter-pill">{{ sec.chapter_tag }}</span>
+    {% endif %}
+    <h2 style="font-size: 1.2rem; margin: 0 0 0.7rem;">{{ sec.heading }}</h2>
+
+    {% for para in sec.paragraphs %}
+      <p>{{ para }}</p>
+    {% endfor %}
+
+    {% if sec.bullets %}
+      <ul style="margin: 0.35rem 0 0.85rem; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.95rem;">
+        {% for b in sec.bullets %}
+          <li>{{ b }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% if sec.table %}
+      <div style="overflow-x: auto; margin: 0.75rem 0 0.85rem;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border); text-align: left; background: var(--surface-alt);">
+              {% for h in sec.table.headers %}
+                <th style="padding: 0.55rem 0.7rem;">{{ h }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in sec.table.rows %}
+              <tr style="border-bottom: 1px solid var(--border);">
+                {% for cell in row %}
+                  <td style="padding: 0.5rem 0.7rem; vertical-align: top;">{{ cell }}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+
+    {% if sec.paragraphs_after %}
+      {% for para in sec.paragraphs_after %}
+        <p>{{ para }}</p>
+      {% endfor %}
+    {% endif %}
+
+    {% if sec.callout %}
+      <div style="margin-top: 0.7rem; padding: 0.7rem 0.95rem; border-radius: 0.45rem; background: var(--surface-alt); border-left: 3px solid var(--primary); font-size: 0.92rem;">
+        <strong>Key Takeaway:</strong> {{ sec.callout }}
+      </div>
+    {% endif %}
+
+    {% if sec.quick_check %}
+      <div class="quick-check">
+        <div class="quick-check-label">Pause &amp; Think &mdash; Quick Q&amp;A</div>
+        <div style="font-weight: 600; font-size: 0.94rem;">{{ sec.quick_check.question }}</div>
+        <details>
+          <summary>Reveal Answer &amp; Reasoning</summary>
+          <div class="quick-check-answer">{{ sec.quick_check.answer }}</div>
+        </details>
+      </div>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+
+<section class="card" style="margin-bottom: 1.25rem;">
+  <h2 style="font-size: 1.15rem; margin: 0 0 0.75rem;">Core Principles &amp; Formulas</h2>
+  <ul style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.95rem;">
+    {% for item in lesson.core_principles %}
+      <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% if lesson.walkthrough %}
+<section id="walkthroughs" style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.25rem;">
+  {% for wb in lesson.walkthrough %}
+  <article class="card" style="border-left: 4px solid var(--primary);">
+    <h2 style="font-size: 1.12rem; margin: 0 0 0.65rem; color: var(--primary);">{{ wb.heading }}</h2>
+    <ol style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.94rem;">
+      {% for step in wb.steps %}
+        <li>{{ step }}</li>
+      {% endfor %}
+    </ol>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if lesson.glossary %}
+<section id="glossary" class="card" style="margin-bottom: 1.25rem;">
+  <h2 style="font-size: 1.15rem; margin: 0 0 0.35rem;">Key Terms Glossary</h2>
+  <p class="muted" style="margin: 0 0 0.85rem; font-size: 0.86rem;">Plain-English definitions of every core term from this unit's chapters.</p>
+  <div class="glossary-grid">
+    {% for g in lesson.glossary %}
+      <div class="glossary-item">
+        <div class="glossary-term">{{ g.term }}</div>
+        <div>{{ g.definition }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if lesson.common_pitfalls %}
+<section id="pitfalls" class="card" style="margin-bottom: 1.25rem; border-left: 4px solid var(--warning);">
+  <h2 style="font-size: 1.12rem; margin: 0 0 0.65rem; color: var(--warning);">Common Exam Pitfalls to Avoid</h2>
+  <ul style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.94rem;">
+    {% for pitfall in lesson.common_pitfalls %}
+      <li>{{ pitfall }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if lesson.qa_drills %}
+<section id="qa-check" class="card" style="margin-bottom: 1.25rem; border-left: 4px solid var(--success);">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem;">
+    <div>
+      <h2 style="font-size: 1.18rem; margin: 0 0 0.2rem;">Interactive Q&amp;A &mdash; Check Your Understanding</h2>
+      <p class="muted" style="margin: 0; font-size: 0.86rem;">
+        Unscored self-check covering the lecture material. Click an answer for instant feedback before taking the graded exam.
+      </p>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.6rem;">
+      <span id="qa-score-badge" class="stat-pill">0 / {{ lesson.qa_drills|length }} correct</span>
+      <button type="button" class="btn" onclick="resetQaDrills()" style="font-size: 0.8rem; padding: 0.35rem 0.7rem;">Reset Q&amp;A</button>
+    </div>
+  </div>
+
+  <div id="qa-container" style="display: flex; flex-direction: column; gap: 0.95rem;">
+    {% for qa in lesson.qa_drills %}
+      {% set q_idx = loop.index0 %}
+      <div class="qa-card" data-qa-index="{{ q_idx }}" data-correct-index="{{ qa.answer_index }}">
+        <div class="qa-question">Q{{ loop.index }}. {{ qa.question }}</div>
+        <div class="qa-options">
+          {% for opt in qa.options %}
+            <button
+              type="button"
+              class="qa-option"
+              data-opt-index="{{ loop.index0 }}"
+              onclick="selectQaOption({{ q_idx }}, {{ loop.index0 }})"
+            >{{ opt }}</button>
+          {% endfor %}
+        </div>
+        <div class="qa-explanation" id="qa-exp-{{ q_idx }}">
+          <strong class="qa-verdict"></strong> {{ qa.explanation }}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if lesson.videos %}
+<section id="videos" class="card" style="margin-bottom: 1.25rem;">
+  <h2 style="font-size: 1.15rem; margin: 0 0 0.35rem;">Optional Video Walkthroughs</h2>
+  <p class="muted" style="margin: 0 0 0.85rem; font-size: 0.88rem;">Short visual explanations aligned to this unit's core concepts.</p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+    {% for vid in lesson.videos %}
+      {% set yt_id = vid.url.split('v=')[1].split('&')[0] if 'v=' in vid.url else (vid.url.split('shorts/')[1].split('?')[0] if 'shorts/' in vid.url else '') %}
+      <div style="padding: 0.75rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--surface-alt); display: flex; flex-direction: column; gap: 0.55rem;">
+        {% if yt_id %}
+          <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 0.4rem; overflow: hidden; background: #000;">
+            <iframe
+              src="https://www.youtube.com/embed/{{ yt_id }}"
+              title="{{ vid.title }}"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;">
+            </iframe>
+          </div>
+        {% endif %}
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+          <div>
+            <div style="font-weight: 600; font-size: 0.92rem;">{{ vid.title }}</div>
+            <div class="muted" style="font-size: 0.8rem;">{{ vid.channel }}</div>
+          </div>
+          <a href="{{ vid.url }}" target="_blank" rel="noopener noreferrer" class="btn" style="font-size: 0.78rem; padding: 0.3rem 0.6rem; white-space: nowrap;">YouTube &rarr;</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section id="unit-exam" class="card" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+  <div>
+    <strong>Ready to test your mastery of Unit {{ unit.unit_number }}?</strong>
+    <div class="muted" style="font-size: 0.86rem;">15 randomized conceptual &amp; applied questions &bull; 80% required to pass</div>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;">
+    {% if next_unit_id %}
+      <a href="/lesson/{{ next_unit_id }}" class="btn">Next Unit Lecture &rarr;</a>
+    {% endif %}
+    {% if progress.status == "LOCKED" %}
+      <button type="button" class="btn btn-disabled" disabled>Take Unit Exam (Course Locked)</button>
+    {% else %}
+      <a href="/exam/unit/{{ unit.id }}" class="btn btn-primary">Take Unit {{ unit.unit_number }} Exam &rarr;</a>
+    {% endif %}
+  </div>
+</section>
+
+{% if lesson.qa_drills %}
+<script>
+  const qaState = {};
+  const qaTotal = {{ lesson.qa_drills|length }};
+
+  function updateQaBadge() {
+    const badge = document.getElementById("qa-score-badge");
+    if (!badge) return;
+    const correctCount = Object.values(qaState).filter(Boolean).length;
+    const answeredCount = Object.keys(qaState).length;
+    badge.textContent = `${correctCount} / ${qaTotal} correct` + (answeredCount > 0 && answeredCount < qaTotal ? ` (${answeredCount} answered)` : "");
+  }
+
+  function selectQaOption(qIdx, optIdx) {
+    const card = document.querySelector(`.qa-card[data-qa-index="${qIdx}"]`);
+    if (!card || qIdx in qaState) return;
+    const correctIdx = parseInt(card.getAttribute("data-correct-index"), 10);
+    const buttons = card.querySelectorAll(".qa-option");
+    const isCorrect = optIdx === correctIdx;
+    qaState[qIdx] = isCorrect;
+
+    buttons.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (idx === correctIdx) {
+        btn.classList.add("qa-correct");
+      } else if (idx === optIdx && !isCorrect) {
+        btn.classList.add("qa-incorrect");
+      }
+    });
+
+    const exp = document.getElementById(`qa-exp-${qIdx}`);
+    if (exp) {
+      const verdict = exp.querySelector(".qa-verdict");
+      if (verdict) {
+        verdict.textContent = isCorrect ? "Correct!" : "Not quite —";
+        verdict.style.color = isCorrect ? "var(--success)" : "var(--danger)";
+      }
+      exp.classList.add("visible");
+    }
+    updateQaBadge();
+  }
+
+  function resetQaDrills() {
+    for (const k of Object.keys(qaState)) delete qaState[k];
+    document.querySelectorAll(".qa-card").forEach((card) => {
+      card.querySelectorAll(".qa-option").forEach((btn) => {
+        btn.disabled = false;
+        btn.classList.remove("qa-correct", "qa-incorrect");
+      });
+      const exp = card.querySelector(".qa-explanation");
+      if (exp) exp.classList.remove("visible");
+    });
+    updateQaBadge();
+  }
+</script>
+{% endif %}
+{% endblock %}

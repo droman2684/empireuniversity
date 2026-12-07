@@ -1,0 +1,25 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Personal local SQLite progress database (auto-created & seeded on first launch)
+*.db
+*.sqlite3
+*.sqlite3-journal
+
+# Optional OpenStax textbook PDFs (large third-party files; all required reading is built into the lectures)
+local_mba_university/static/textbooks/*.pdf
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Legacy unrelated prototype gate logs
+docs/gates/
+
