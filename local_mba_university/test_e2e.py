@@ -122,10 +122,15 @@ def test_4_full_course_progression_and_gpa(db_path: Path) -> None:
         ).fetchone()
         assert grading_engine.get_course_status(int(mba_504["id"]), conn=conn) == "AVAILABLE"
 
-        # Verify UI dashboard renders cleanly
-        req = Request({"type": "http", "method": "GET", "path": "/", "headers": []})
-        resp = mba_app.dashboard(req)
-        assert resp.status_code == 200
+        # Verify UI dashboard renders cleanly against the temporary test DB
+        orig_db = database.DEFAULT_DB_PATH
+        database.DEFAULT_DB_PATH = db_path
+        try:
+            req = Request({"type": "http", "method": "GET", "path": "/", "headers": []})
+            resp = mba_app.dashboard(req)
+            assert resp.status_code == 200
+        finally:
+            database.DEFAULT_DB_PATH = orig_db
     finally:
         conn.close()
 
