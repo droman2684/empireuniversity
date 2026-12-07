@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 from pathlib import Path
 from typing import Optional
 
 BASE_DIR = Path(__file__).resolve().parent
-DEFAULT_DB_PATH = BASE_DIR / "mba_university.db"
+DEFAULT_DB_PATH = Path(
+    os.environ.get("MBA_DB_PATH", str(BASE_DIR / "mba_university.db"))
+)
 DEFAULT_CATALOG_PATH = BASE_DIR / "data" / "catalog_seed.json"
 
 SCHEMA_SQL = """
@@ -75,8 +78,9 @@ CREATE TABLE IF NOT EXISTS exam_attempts (
 
 def get_connection(db_path: Optional[Path | str] = None) -> sqlite3.Connection:
     """Open a SQLite connection with Row factory and foreign keys enabled."""
-    target = str(db_path) if db_path is not None else str(DEFAULT_DB_PATH)
-    conn = sqlite3.connect(target)
+    target_path = Path(db_path) if db_path is not None else DEFAULT_DB_PATH
+    target_path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(str(target_path))
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
     return conn

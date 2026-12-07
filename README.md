@@ -85,6 +85,18 @@ Then open your web browser and visit **`http://127.0.0.1:8000`**.
 
 ---
 
+### Option C: One-Command Run With Docker (GitHub Package)
+
+If you already have [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed, you don't even need Python—run the pre-built GitHub Package directly in one command:
+
+```bash
+docker run -d --name empire-mba -p 8000:8000 -v empire_mba_data:/data ghcr.io/droman2684/empireuniversity:latest
+```
+
+Then open **`http://127.0.0.1:8000`** in your browser. The `-v empire_mba_data:/data` volume keeps your exam scores, credits, and GPA safely saved even if you update to a newer version later.
+
+---
+
 ### Optional: Adding Full Textbook PDFs
 You **do not** need any PDFs—every unit's required reading is already written directly into its lecture and Q&As. However, if you ever want the original free OpenStax textbooks embedded inside the app as optional reference, you can download them from [OpenStax.org](https://openstax.org/subjects/business) and drop the PDFs into `local_mba_university/static/textbooks/`. The app automatically detects any PDF placed there and enables an *"Optional Reference Textbook PDF"* viewer toggle on the course page.
 
