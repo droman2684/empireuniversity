@@ -37,7 +37,7 @@
 
   {% if lesson.self_contained %}
   <nav class="lecture-nav" aria-label="Lesson sections">
-    <a href="#lecture">Written Lecture</a>
+    <a href="#lecture">Written Lecture{% if lesson.sections %} <span id="sections-read-count" class="read-count">({{ read_sections|length }}/{{ lesson.sections|length }} read)</span>{% endif %}</a>
     {% if lesson.walkthrough %}<a href="#walkthroughs">Worked Examples</a>{% endif %}
     {% if lesson.glossary %}<a href="#glossary">Key Terms</a>{% endif %}
     {% if lesson.common_pitfalls %}<a href="#pitfalls">Exam Pitfalls</a>{% endif %}
@@ -69,11 +69,20 @@
 {% if lesson.sections %}
 <section id="lecture" style="display: flex; flex-direction: column; gap: 1.15rem; margin-bottom: 1.25rem;">
   {% for sec in lesson.sections %}
-  <article class="card lesson-prose">
-    {% if sec.chapter_tag %}
-      <span class="chapter-pill">{{ sec.chapter_tag }}</span>
-    {% endif %}
-    <h2 style="font-size: 1.2rem; margin: 0 0 0.7rem;">{{ sec.heading }}</h2>
+  {% set s_idx = loop.index0 %}
+  {% set is_read = s_idx in read_sections %}
+  <article class="card lesson-prose lesson-section{% if is_read %} is-read{% endif %}" id="section-{{ s_idx }}" data-section-index="{{ s_idx }}">
+    <div class="section-head">
+      <div>
+        {% if sec.chapter_tag %}
+          <span class="chapter-pill">{{ sec.chapter_tag }}</span>
+        {% endif %}
+        <h2 style="font-size: 1.2rem; margin: 0 0 0.7rem;">{{ sec.heading }}</h2>
+      </div>
+      <button type="button" class="btn read-toggle" onclick="toggleSectionRead({{ s_idx }})" aria-pressed="{{ 'true' if is_read else 'false' }}">
+        {% if is_read %}&#10003; Read{% else %}Mark as read{% endif %}
+      </button>
+    </div>
 
     {% for para in sec.paragraphs %}
       <p>{{ para }}</p>
@@ -126,6 +135,19 @@
       <div class="quick-check">
         <div class="quick-check-label">Pause &amp; Think &mdash; Quick Q&amp;A</div>
         <div style="font-weight: 600; font-size: 0.94rem;">{{ sec.quick_check.question }}</div>
+        {% set prior = quick_check_reviews.get(s_idx) %}
+        <form class="qc-form" onsubmit="submitQuickCheck(event, {{ s_idx }})">
+          <label for="qc-answer-{{ s_idx }}" class="visually-hidden">Your answer</label>
+          <textarea id="qc-answer-{{ s_idx }}" class="qc-input" rows="3" maxlength="4000" placeholder="Type your answer, then have Claude check it...">{{ prior.answer if prior else '' }}</textarea>
+          <div class="qc-actions">
+            <button type="submit" class="btn btn-primary qc-submit">Check my answer</button>
+            <span class="muted qc-status" id="qc-status-{{ s_idx }}" role="status"></span>
+          </div>
+        </form>
+        <div class="qc-review{% if prior %} visible qc-{{ prior.verdict }}{% endif %}" id="qc-review-{{ s_idx }}" aria-live="polite">
+          <strong class="qc-verdict">{% if prior %}{{ {'correct': 'Correct', 'partially_correct': 'Partially correct', 'incorrect': 'Not quite'}[prior.verdict] }}{% endif %}</strong>
+          <span class="qc-feedback">{{ prior.feedback if prior else '' }}</span>
+        </div>
         <details>
           <summary>Reveal Answer &amp; Reasoning</summary>
           <div class="quick-check-answer">{{ sec.quick_check.answer }}</div>
@@ -275,6 +297,71 @@
     {% endif %}
   </div>
 </section>
+
+{% if lesson.sections %}
+<script>
+  const LESSON_UNIT_ID = {{ unit.id }};
+  const SECTION_TOTAL = {{ lesson.sections|length }};
+  const VERDICT_LABELS = { correct: "Correct", partially_correct: "Partially correct", incorrect: "Not quite" };
+
+  async function toggleSectionRead(idx) {
+    const article = document.getElementById(`section-${idx}`);
+    const btn = article.querySelector(".read-toggle");
+    const makeRead = !article.classList.contains("is-read");
+    btn.disabled = true;
+    try {
+      const res = await fetch(`/api/lesson/${LESSON_UNIT_ID}/sections/${idx}/read`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ read: makeRead }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      article.classList.toggle("is-read", data.read);
+      btn.setAttribute("aria-pressed", String(data.read));
+      btn.innerHTML = data.read ? "&#10003; Read" : "Mark as read";
+      const counter = document.getElementById("sections-read-count");
+      if (counter) counter.textContent = `(${data.read_count}/${SECTION_TOTAL} read)`;
+    } catch (err) {
+      console.error("Could not save read status:", err);
+      btn.textContent = "Save failed - retry";
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function submitQuickCheck(event, idx) {
+    event.preventDefault();
+    const input = document.getElementById(`qc-answer-${idx}`);
+    const status = document.getElementById(`qc-status-${idx}`);
+    const review = document.getElementById(`qc-review-${idx}`);
+    const submit = event.target.querySelector(".qc-submit");
+    const answer = input.value.trim();
+    if (!answer) { status.textContent = "Type an answer first."; return; }
+
+    submit.disabled = true;
+    status.textContent = "Claude is reviewing your answer...";
+    try {
+      const res = await fetch(`/api/lesson/${LESSON_UNIT_ID}/sections/${idx}/quick-check`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ answer }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+      review.classList.remove("qc-correct", "qc-partially_correct", "qc-incorrect");
+      review.classList.add("visible", `qc-${data.verdict}`);
+      review.querySelector(".qc-verdict").textContent = VERDICT_LABELS[data.verdict] || data.verdict;
+      review.querySelector(".qc-feedback").textContent = data.feedback;
+      status.textContent = "";
+    } catch (err) {
+      status.textContent = "Review failed: " + err.message;
+    } finally {
+      submit.disabled = false;
+    }
+  }
+</script>
+{% endif %}
 
 {% if lesson.qa_drills %}
 <script>

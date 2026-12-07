@@ -433,3 +433,96 @@ a:hover {
     color: #000000;
   }
 }
+
+/* ---- Per-section read tracking ---- */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.read-toggle {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.7rem;
+  white-space: nowrap;
+}
+
+.lesson-section.is-read {
+  border-left: 4px solid var(--success);
+}
+
+.lesson-section.is-read .read-toggle {
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: var(--success);
+}
+
+.read-count {
+  font-size: 0.8em;
+  opacity: 0.8;
+}
+
+/* ---- Pause & Think: typed answers reviewed by Claude ---- */
+.qc-form {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.qc-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--surface, #fff);
+  color: inherit;
+  font: inherit;
+  font-size: 0.92rem;
+  resize: vertical;
+}
+
+.qc-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.qc-submit {
+  font-size: 0.82rem;
+  padding: 0.35rem 0.8rem;
+}
+
+.qc-status {
+  font-size: 0.84rem;
+}
+
+.qc-review {
+  display: none;
+  margin-top: 0.55rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.4rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.qc-review.visible { display: block; }
+.qc-review.qc-correct { background: var(--success-bg); }
+.qc-review.qc-correct .qc-verdict { color: var(--success); }
+.qc-review.qc-partially_correct { background: var(--warning-bg, var(--surface-alt)); }
+.qc-review.qc-partially_correct .qc-verdict { color: var(--warning); }
+.qc-review.qc-incorrect { background: var(--danger-bg); }
+.qc-review.qc-incorrect .qc-verdict { color: var(--danger); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

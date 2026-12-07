@@ -16,7 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 import database
-from engines import grading_engine
+from engines import answer_reviewer, grading_engine
 
 BASE_DIR = Path(__file__).resolve().parent
 TEMPLATES_DIR = BASE_DIR / "templates"
@@ -396,6 +396,26 @@ def unit_lesson_page(request: Request, unit_id: int):
         audit = grading_engine.get_degree_audit(conn=conn)
         progress = grading_engine.get_course_progress(int(course["id"]), conn=conn)
 
+        read_sections = {
+            int(r["section_index"])
+            for r in conn.execute(
+                "SELECT section_index FROM lesson_section_reads WHERE unit_id = ?",
+                (unit_id,),
+            )
+        }
+        # Latest Claude review for each section's Pause & Think question.
+        quick_check_reviews: dict[int, dict[str, str]] = {}
+        for r in conn.execute(
+            "SELECT section_index, answer_text, verdict, feedback FROM quick_check_responses "
+            "WHERE unit_id = ? ORDER BY id",
+            (unit_id,),
+        ):
+            quick_check_reviews[int(r["section_index"])] = {
+                "answer": r["answer_text"],
+                "verdict": r["verdict"],
+                "feedback": r["feedback"],
+            }
+
         return templates.TemplateResponse(
             request,
             "lesson.html",
@@ -407,10 +427,103 @@ def unit_lesson_page(request: Request, unit_id: int):
                 "progress": progress,
                 "prev_unit_id": prev_id,
                 "next_unit_id": next_id,
+                "read_sections": read_sections,
+                "quick_check_reviews": quick_check_reviews,
             },
         )
     finally:
         conn.close()
+
+
+def _get_lesson_section(conn: sqlite3.Connection, unit_id: int, section_index: int) -> dict[str, Any]:
+    unit = conn.execute("SELECT * FROM units WHERE id = ?", (unit_id,)).fetchone()
+    if unit is None:
+        raise HTTPException(status_code=404, detail=f"Unit {unit_id} not found.")
+    course = conn.execute(
+        "SELECT code FROM courses WHERE id = ?", (int(unit["course_id"]),)
+    ).fetchone()
+    lesson = _load_lessons().get(course["code"], {}).get(str(unit["unit_number"])) or {}
+    sections = lesson.get("sections") or []
+    if not 0 <= section_index < len(sections):
+        raise HTTPException(status_code=404, detail="Lesson section not found.")
+    return sections[section_index]
+
+
+@app.post("/api/lesson/{unit_id}/sections/{section_index}/read")
+async def api_mark_section_read(unit_id: int, section_index: int, request: Request) -> JSONResponse:
+    """Mark (or unmark) a single lecture section as read."""
+    payload = await request.json()
+    is_read = bool(payload.get("read", True))
+    conn = database.get_connection()
+    try:
+        _get_lesson_section(conn, unit_id, section_index)
+        if is_read:
+            conn.execute(
+                "INSERT OR REPLACE INTO lesson_section_reads (unit_id, section_index, read_at) "
+                "VALUES (?, ?, ?)",
+                (unit_id, section_index, datetime.now(timezone.utc).isoformat()),
+            )
+        else:
+            conn.execute(
+                "DELETE FROM lesson_section_reads WHERE unit_id = ? AND section_index = ?",
+                (unit_id, section_index),
+            )
+        conn.commit()
+        read_count = conn.execute(
+            "SELECT COUNT(*) FROM lesson_section_reads WHERE unit_id = ?", (unit_id,)
+        ).fetchone()[0]
+    finally:
+        conn.close()
+    return JSONResponse({"unit_id": unit_id, "section_index": section_index, "read": is_read, "read_count": read_count})
+
+
+MAX_QUICK_CHECK_ANSWER_CHARS = 4000
+
+
+@app.post("/api/lesson/{unit_id}/sections/{section_index}/quick-check")
+def api_review_quick_check(unit_id: int, section_index: int, payload: dict[str, Any]) -> JSONResponse:
+    """Have the Claude CLI grade a typed answer to a section's Pause & Think question."""
+    answer = str(payload.get("answer", "")).strip()
+    if not answer:
+        raise HTTPException(status_code=400, detail="Type an answer first.")
+    if len(answer) > MAX_QUICK_CHECK_ANSWER_CHARS:
+        raise HTTPException(status_code=400, detail="Answer is too long (4,000 characters max).")
+
+    conn = database.get_connection()
+    try:
+        section = _get_lesson_section(conn, unit_id, section_index)
+    finally:
+        conn.close()
+    quick_check = section.get("quick_check")
+    if not quick_check:
+        raise HTTPException(status_code=404, detail="This section has no Pause & Think question.")
+
+    context = "\n\n".join(
+        [section.get("heading", "")] + list(section.get("paragraphs", []))
+    )
+    try:
+        review = answer_reviewer.review_answer(
+            question=quick_check["question"],
+            model_answer=quick_check["answer"],
+            student_answer=answer,
+            context=context,
+        )
+    except answer_reviewer.ReviewerUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+    conn = database.get_connection()
+    try:
+        conn.execute(
+            "INSERT INTO quick_check_responses "
+            "(unit_id, section_index, answer_text, verdict, feedback, created_at) "
+            "VALUES (?, ?, ?, ?, ?, ?)",
+            (unit_id, section_index, answer, review["verdict"], review["feedback"],
+             datetime.now(timezone.utc).isoformat()),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+    return JSONResponse(review)
 
 
 @app.get("/exam/unit/{unit_id}", response_class=HTMLResponse)

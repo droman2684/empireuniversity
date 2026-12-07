@@ -73,6 +73,25 @@ CREATE TABLE IF NOT EXISTS exam_attempts (
     FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE,
     FOREIGN KEY (unit_id) REFERENCES units(id) ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS lesson_section_reads (
+    unit_id INTEGER NOT NULL,
+    section_index INTEGER NOT NULL,
+    read_at TEXT NOT NULL,
+    PRIMARY KEY (unit_id, section_index),
+    FOREIGN KEY (unit_id) REFERENCES units(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS quick_check_responses (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    unit_id INTEGER NOT NULL,
+    section_index INTEGER NOT NULL,
+    answer_text TEXT NOT NULL,
+    verdict TEXT NOT NULL,
+    feedback TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    FOREIGN KEY (unit_id) REFERENCES units(id) ON DELETE CASCADE
+);
 """
 
 

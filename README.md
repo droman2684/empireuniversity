@@ -100,6 +100,11 @@ Then open **`http://127.0.0.1:8000`** in your browser. The `-v empire_mba_data:/
 ### Optional: Adding Full Textbook PDFs
 You **do not** need any PDFs—every unit's required reading is already written directly into its lecture and Q&As. However, if you ever want the original free OpenStax textbooks embedded inside the app as optional reference, you can download them from [OpenStax.org](https://openstax.org/subjects/business) and drop the PDFs into `local_mba_university/static/textbooks/`. The app automatically detects any PDF placed there and enables an *"Optional Reference Textbook PDF"* viewer toggle on the course page.
 
+### Optional: Claude-Graded "Pause & Think" Answers
+Each lecture section has a **Mark as read** button, and every *Pause & Think* question has a text box where you can type your own answer. Click **Check my answer** and the app runs the [Claude Code](https://claude.com/claude-code) CLI (`claude -p`) on your machine to compare your answer with the model answer and tell you whether it's correct, partially correct, or incorrect. Your answers and Claude's feedback are saved and shown again when you reopen the lesson.
+
+This needs the `claude` command installed and logged in on the computer running the app. It is not installed in the Docker image, so there the check reports that Claude is unavailable. You can tune it with these environment variables: `CLAUDE_REVIEW_MODEL` (default `sonnet`), `CLAUDE_REVIEW_EFFORT` (default `low`), `CLAUDE_REVIEW_TIMEOUT` (seconds, default `120`), and `CLAUDE_CLI_PATH`.
+
 ### Optional: Verify Your Setup
 From inside `local_mba_university/` (with your virtual environment activated), you can run the built-in checks anytime:
 
